@@ -100,8 +100,14 @@ class SvgPath {
       // Choose the minimum scale factor to maintain the aspect ratio
       double scale = scaleX < scaleY ? scaleX : scaleY;
 
-      final scaleMatrix = Matrix4.identity()..scale(scale, scale);
-      return path.transform(scaleMatrix.storage);
+      // Center the scaled path within the available canvas
+      double offsetX = (maxSize.width - originalMapSize.width * scale) / 2;
+      double offsetY = (maxSize.height - originalMapSize.height * scale) / 2;
+
+      final transformMatrix = Matrix4.identity()
+        ..translate(offsetX, offsetY)
+        ..scale(scale, scale);
+      return path.transform(transformMatrix.storage);
     }
 
     return path;
